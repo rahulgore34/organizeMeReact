@@ -1,3 +1,7 @@
+import { api } from "../../../shared/api/axios";
+import { API } from "../../../shared/api/endpoints";
+import type { SendOtpRequest, SendOtpResponse } from "../types/auth.type";
+
 const USER_EMAIL = "userEmail";
 
 export const AuthService = {
@@ -16,4 +20,9 @@ export const AuthService = {
   getUserEmail() {
     return localStorage.getItem(USER_EMAIL);
   }
+};
+
+export const sendOtp = async (payload: SendOtpRequest): Promise<SendOtpResponse> => {
+  const response = await api.post<SendOtpResponse>(API.auth.sendOtp, payload);
+  return response.data;
 };

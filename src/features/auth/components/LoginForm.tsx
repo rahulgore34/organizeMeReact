@@ -5,18 +5,23 @@ import { useAuth } from '../hooks/useAuth';
 const LoginForm = () => {
   const [email, setEmail] = useState('');
   const navigate = useNavigate();
-  const { login } = useAuth();
+  const { sendOtp,isLoading, } = useAuth();
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
-    if (email !== 'admin@admin.test') {
-      alert('Invalid Email');
-      return;
-    }
+    const success =
+      await sendOtp(email);
 
-    login(email);
-    navigate('/dashboard');
+    if (success) {
+
+      console.log("OTP Sent ",success);
+
+      // Later
+      // show OTP component
+
+    }
+   
   };
 
   return (
@@ -36,10 +41,12 @@ const LoginForm = () => {
         />
       </div>
       <button
-        type="submit"
+        type="submit" disabled={isLoading}
         className="w-full rounded-lg bg-blue-600 px-4 py-2.5 font-medium text-white transition hover:bg-blue-700"
       >
-        Submit
+         {isLoading
+          ? "Sending..."
+          : "Continue"}
       </button>
     </form>
   );

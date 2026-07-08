@@ -1,6 +1,19 @@
 import { type ReactNode, useState } from "react";
 import { AuthContext } from "./AuthContext";
-import { AuthService } from "../services/AuthService";
+import { sendOtp } from "../services/AuthService";
+import type { AuthActionResult, AuthState } from "../types/auth.type";
+
+const initialState: AuthState = {
+  isLoading: false,
+  isAuthenticated: false,
+
+  pendingEmail: null,
+  otpExpiry: null,
+
+  token: null,
+  userId: null,
+  email: null,
+};
 
 type Props = {
   children: ReactNode;
@@ -8,27 +21,57 @@ type Props = {
 
 export function AuthProvider({ children }: Props) {
 
-  const [email, setEmail] = useState<string | null>(
-    AuthService.getUserEmail()
-  );
+  const [authState, setAuthState] =
+    useState<AuthState>(initialState);
 
-  const login = (email: string) => {
-    AuthService.login(email);//onl stores in localstorage.
-    setEmail(email);
+const sendOtpHandler = async (
+    email: string
+  ): Promise<AuthActionResult> => {
+
+    try {
+
+      setAuthState(prev => ({
+        ...prev,
+        isLoading: true,
+      }));
+
+      const response = await sendOtp({
+        email,
+      });
+
+      setAuthState(prev => ({
+        ...prev,
+        isLoading: false,
+        pendingEmail: response.email,
+        otpExpiry: response.otpExpiry,
+      }));
+
+      return { success: true, message: response.message };
+
+    } catch (error:any) {
+
+      console.error(error);
+
+      setAuthState(prev => ({
+        ...prev,
+        isLoading: false,
+      }));
+
+      return { success: false, message: error?.response?.data?.message ||"Failed to send OTP" };
+    }
   };
 
   const logout = () => {
-    AuthService.logout();
-    setEmail(null);
+
+    setAuthState(initialState);
   };
 
   return (
     <AuthContext.Provider
       value={{
-        email,
-        isLoggedIn: !!email,
-        login,
-        logout
+        ...authState,
+        sendOtp: sendOtpHandler,
+        logout,
       }}
     >
       {children}
