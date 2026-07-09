@@ -7,9 +7,9 @@ type Props = {
 
 function ProtectedRoute({ children }: Props) {
 
-  const { isLoggedIn } = useAuth();
+  const { isAuthenticated } = useAuth();
 
-  if (!isLoggedIn) {
+  if (!isAuthenticated) {
     return <Navigate to="/login" replace />;
   }
 
