@@ -8,17 +8,17 @@ import { MainLayout } from '../layouts/MainLayout';
 import { useAuth } from '../features/auth/hooks/useAuth';
 
 export const AppRoutes = () => {
-  const { isLoggedIn } = useAuth();
+  const { isAuthenticated } = useAuth();
 
   return (
     <Routes>
       <Route
         path="/login"
-        element={isLoggedIn ? <Navigate to="/dashboard/home" replace /> : <AuthPage />}
+        element={isAuthenticated ? <Navigate to="/dashboard/home" replace /> : <AuthPage />}
       />
       <Route
         path="/"
-        element={isLoggedIn ? <Navigate to="/dashboard/home" replace /> : <AuthPage />}
+        element={isAuthenticated ? <Navigate to="/dashboard/home" replace /> : <AuthPage />}
       />
 
       <Route
