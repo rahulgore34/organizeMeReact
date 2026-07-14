@@ -2,6 +2,21 @@ export interface SendOtpRequest {
   email: string;
 }
 
+// create a new interface for verify otp request
+export interface VerifyOtpRequest {
+  email: string;
+  otp: string;
+}
+
+export interface VerifyOtpResponse {
+  token: string;
+  message: string;
+  user: {
+    id: string;
+    email: string;
+  };
+}
+
 export interface SendOtpResponse {
   message: string;
   email: string;
@@ -23,6 +38,7 @@ export interface AuthState {
 export interface AuthContextType extends AuthState {
   sendOtp: (email: string) => Promise<AuthActionResult>;
   logout: () => void;
+  verifyOtp: (email: string, otp: string) => Promise<AuthActionResult>;
 }
 
 export interface AuthActionResult {

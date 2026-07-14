@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useAuth } from '../hooks/useAuth';
 
 type OtpFormProps = {
   email?: string;
@@ -6,10 +7,17 @@ type OtpFormProps = {
 
 const OtpForm = ({ email }: OtpFormProps) => {
   const [otp, setOtp] = useState('');
-
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+const { verifyOtp } = useAuth();
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     console.log('OTP submitted:', otp);
+    // Here you can call the verifyOtp function from your AuthContext or AuthService
+    if (email) {
+      const response = await verifyOtp(email, otp);
+      if (!response.success) {
+      alert(`OTP verification failed: ${response.message}`);
+      }
+    }
   };
 
   return (
