@@ -1,6 +1,6 @@
 import { api } from "../../../shared/api/axios";
 import { API } from "../../../shared/api/endpoints";
-import type { SendOtpRequest, SendOtpResponse, VerifyOtpRequest, VerifyOtpResponse } from "../types/auth.type";
+import type { SendOtpRequest, SendOtpResponse, VerifyOtpResponse } from "../types/auth.type";
 
 const USER_EMAIL = "userEmail";
 
