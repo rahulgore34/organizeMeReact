@@ -1,7 +1,7 @@
 import { type ReactNode, useEffect, useState } from "react";
 import { AuthContext } from "./AuthContext";
 import { sendOtp, verifyOtp } from "../services/AuthService";
-import type { AuthActionResult, AuthState, VerifyOtpResponse } from "../types/auth.type";
+import type { AuthActionResult, AuthState } from "../types/auth.type";
 import { useNavigate } from "react-router-dom";
 import { storage } from "../../../utils/storage";
 
@@ -11,9 +11,7 @@ const initialState: AuthState = {
 
   pendingEmail: null,
   otpExpiry: null,
-
   token: null,
-  userId: null,
   email: null,
 };
 
@@ -82,7 +80,6 @@ export function AuthProvider({ children }: Props) {
       const response = await verifyOtp(email, otp);
       storage.saveAuth({
         token: response.token,
-        userId: response.user.id,
         email: response.user.email,
       });
       setAuthState(prev => ({
@@ -90,7 +87,6 @@ export function AuthProvider({ children }: Props) {
         isLoading: false,
         isAuthenticated: true,
         token: response.token,
-        userId: response.user.id,
         email: response.user.email,
       }));
       navigate("/dashboard");
@@ -104,7 +100,6 @@ export function AuthProvider({ children }: Props) {
         isLoading: false,
         isAuthenticated: false,
         token: null,
-        userId: null,
         email: null,
       }));
       return { success: false, message: "Failed to verify OTP" };
@@ -124,7 +119,6 @@ export function AuthProvider({ children }: Props) {
       ...prev,
       isAuthenticated: true,
       token: auth.token,
-      userId: auth.userId,
       email: auth.email,
     }));
 

@@ -31,7 +31,6 @@ export interface AuthState {
   otpExpiry: string | null;
 
   token: string | null;
-  userId: string | null;
   email: string | null;
 }
 
